@@ -1,5 +1,5 @@
 ---
-title: "[אני נושאת את לבךָ עמ(אני נושאת אותו]"
+title: "[אני נושאת את לבךָ עמי(אני נושאת אותו]"
 originalTitle: "[i carry your heart with me(i carry it in]"
 author: "אי. אי. קמינגס"
 authorEn: "E. E. Cummings"
