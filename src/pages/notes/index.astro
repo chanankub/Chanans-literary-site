@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import CommentHover from "../../components/CommentHover.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NotesToc from "../../components/NotesToc.astro";
 import { filterPublished, sortByOrderThenTitle, withBase, entrySlug } from "../../lib/content";
@@ -21,16 +20,11 @@ const otherNotes = notes.filter((n) => entrySlug(n.id) !== HAKDAMA_SLUG);
         <ul class="section-list">
           {otherNotes.map((note) => (
             <li>
-              <a
-                href={withBase(`notes/${entrySlug(note.id)}/`)}
-                data-comment-title
-                data-kind="note"
-                data-slug={entrySlug(note.id)}
-              >
+              <a href={withBase(`notes/${entrySlug(note.id)}/`)}>
                 {note.data.title}
               </a>
               {note.data.summary && (
-                <span class="item-summary" data-piece-summary hidden>
+                <span class="item-summary">
                   {note.data.summary}
                 </span>
               )}
@@ -39,6 +33,5 @@ const otherNotes = notes.filter((n) => entrySlug(n.id) !== HAKDAMA_SLUG);
         </ul>
       )
     }
-    <CommentHover kind="note" />
   </div>
 </BaseLayout>

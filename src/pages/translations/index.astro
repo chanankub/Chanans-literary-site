@@ -1,6 +1,5 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-import CommentHover from "../../components/CommentHover.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   formatPoetEnglishCredit,
@@ -292,12 +291,7 @@ pushCreditGroup("שירים מולחנים", sung);
                 {(block.credits ?? block.poems.map((poem) => ({ poem, author: "", authorEn: null }))).map(
                   ({ poem, author, authorEn }) => (
                     <li>
-                      <a
-                        href={withBase(`translations/${entrySlug(poem.id)}/`)}
-                        data-comment-title
-                        data-kind="poem"
-                        data-slug={entrySlug(poem.id)}
-                      >
+                      <a href={withBase(`translations/${entrySlug(poem.id)}/`)}>
                         {poem.data.title}
                       </a>
                       {block.credit && (
@@ -320,12 +314,7 @@ pushCreditGroup("שירים מולחנים", sung);
             <ul class="section-list">
               {block.poems.map((poem) => (
                 <li>
-                  <a
-                    href={withBase(`translations/${entrySlug(poem.id)}/`)}
-                    data-comment-title
-                    data-kind="poem"
-                    data-slug={entrySlug(poem.id)}
-                  >
+                  <a href={withBase(`translations/${entrySlug(poem.id)}/`)}>
                     {poem.data.title}
                   </a>
                   <span class="item-meta">
@@ -350,6 +339,5 @@ pushCreditGroup("שירים מולחנים", sung);
         )
       )
     }
-    <CommentHover kind="poem" />
   </div>
 </BaseLayout>

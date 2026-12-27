@@ -1,6 +1,5 @@
 ---
 import Nav from "../components/Nav.astro";
-import ReaderNav from "../components/ReaderNav.astro";
 import { withBase } from "../lib/content";
 import "../styles/literary.css";
 
@@ -38,30 +37,9 @@ const fullTitle = title === "בית" ? "בית" : `${title} | בית`;
   <body>
     <header class="site-header">
       <Nav current={current} />
-      <ReaderNav />
     </header>
     <main>
       <slot />
     </main>
-    <script>
-      import { isReaderLoginConfigured } from "../config/reader";
-
-      const gated = document.querySelector(
-        "[data-piece-body], [data-piece-gate], [data-piece-summary]",
-      );
-      if (gated) {
-        if (!isReaderLoginConfigured()) {
-          document
-            .querySelectorAll<HTMLElement>("[data-piece-gate]")
-            .forEach((gate) => {
-              gate.hidden = false;
-            });
-        } else {
-          void import("../lib/piece-gate").then(({ openPieceIfSignedIn }) =>
-            openPieceIfSignedIn(),
-          );
-        }
-      }
-    </script>
   </body>
 </html>

@@ -1,7 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import PieceEngagement from "../../components/PieceEngagement.astro";
-import PieceGate from "../../components/PieceGate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PoemParallel from "../../components/PoemParallel.astro";
 import {
@@ -98,8 +96,7 @@ const pageUrl = Astro.site
         )
       }
     </header>
-    <PieceGate />
-    <div data-piece-body data-poem-sheet hidden>
+    <div data-poem-sheet>
     {
       epigraph && (
         <blockquote class="poem-epigraph">
@@ -154,7 +151,6 @@ const pageUrl = Astro.site
       )
     }
     </div>
-    <PieceEngagement kind="poem" slug={slug} title={title} />
     <script>
       const sheet = document.querySelector<HTMLElement>("[data-poem-sheet]");
       const header = document.querySelector<HTMLElement>(".poem-header");
@@ -201,7 +197,6 @@ const pageUrl = Astro.site
         }
         const sheetClone = sheet?.cloneNode(true);
         if (sheetClone instanceof HTMLElement) {
-          sheetClone.hidden = false;
           probe.append(sheetClone);
         }
         document.body.append(probe);
@@ -239,7 +234,7 @@ const pageUrl = Astro.site
       };
 
       const fitLoneLines = () => {
-        if (!sheet || sheet.hidden) {
+        if (!sheet) {
           applyFit(null);
           return;
         }
@@ -255,7 +250,7 @@ const pageUrl = Astro.site
       };
 
       const markMultipage = () => {
-        if (!sheet || sheet.hidden) {
+        if (!sheet) {
           document.documentElement.classList.remove("poem-multipage");
           return;
         }
@@ -280,12 +275,6 @@ const pageUrl = Astro.site
         fitLoneLines();
         markMultipage();
       });
-      if (sheet) {
-        new MutationObserver(markMultipage).observe(sheet, {
-          attributes: true,
-          attributeFilter: ["hidden"],
-        });
-      }
       markMultipage();
     </script>
   </div>

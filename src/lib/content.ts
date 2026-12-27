@@ -68,6 +68,16 @@ export function formatPoetEnglishCredit(
   return name;
 }
 
+export function formatWhen(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("he-IL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
 export type PoemEntry = CollectionEntry<"poems">;
 export type StoryEntry = CollectionEntry<"stories">;
 export type NoteEntry = CollectionEntry<"notes">;

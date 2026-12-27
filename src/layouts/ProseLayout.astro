@@ -1,5 +1,4 @@
 ---
-import PieceGate from "../components/PieceGate.astro";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
@@ -32,15 +31,14 @@ const isEnglish = lang === "en";
         {title}
         {
           subtitle && (
-            <span class="prose-subtitle" data-piece-summary hidden>
+            <span class="prose-subtitle">
               {subtitle}
             </span>
           )
         }
       </h1>
     </header>
-    <PieceGate />
-    <div class="prose-body" data-piece-body hidden>
+    <div class="prose-body">
       <slot />
     </div>
   </article>

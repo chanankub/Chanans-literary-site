@@ -1,9 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import CommentHover from "../../components/CommentHover.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { filterPublished, sortByOrderThenTitle, withBase, entrySlug } from "../../lib/content";
-import { formatWhen } from "../../lib/reader";
+import { filterPublished, formatWhen, sortByOrderThenTitle, withBase, entrySlug } from "../../lib/content";
 
 const stories = sortByOrderThenTitle(filterPublished(await getCollection("stories")));
 const groups = [
@@ -61,12 +59,7 @@ const essays = [
               <ul class="section-list">
                 {group.stories.map((story) => (
                   <li>
-                    <a
-                      href={withBase(`stories/${entrySlug(story.id)}/`)}
-                      data-comment-title
-                      data-kind="story"
-                      data-slug={entrySlug(story.id)}
-                    >
+                    <a href={withBase(`stories/${entrySlug(story.id)}/`)}>
                       {story.data.title}
                     </a>
                   </li>
@@ -93,12 +86,7 @@ const essays = [
             <ul class="section-list">
               {otherStories.map((story) => (
                 <li>
-                  <a
-                    href={withBase(`stories/${entrySlug(story.id)}/`)}
-                    data-comment-title
-                    data-kind="story"
-                    data-slug={entrySlug(story.id)}
-                  >
+                  <a href={withBase(`stories/${entrySlug(story.id)}/`)}>
                     {story.data.title}
                   </a>
                 </li>
@@ -108,6 +96,5 @@ const essays = [
         </>
       )
     }
-    <CommentHover kind="story" />
   </div>
 </BaseLayout>
